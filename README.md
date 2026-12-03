@@ -17,6 +17,12 @@ A web app by Galenic that predicts metal concentration from colorimetric reading
 
 Documentation: [MVP spec](docs/specs/001-mvp.md) · [Design system](docs/design-system.md)
 
+## Data and acknowledgements
+
+This is a joint work between PT Galenic Systems Indonesia and Departemen Analisis Farmasi dan Kimia Medisinal (AFKM), Fakultas Farmasi, [Universitas Padjadjaran](https://www.unpad.ac.id/).
+
+The data used to train the models was collected by Universitas Padjadjaran, Galenic's joint-venture partner.
+
 ## Run locally
 
 Requirements: Python 3.12+ and [uv](https://docs.astral.sh/uv/).
@@ -171,3 +177,7 @@ Logs: `sudo journalctl -u colorimetry -f`
 ## Security
 
 `.joblib` files are Python pickles and can run arbitrary code when loaded. Only put model files you trust in `models/`.
+
+## License
+
+[Apache License 2.0](LICENSE). Copyright 2026 PT Galenic Systems Indonesia. See [NOTICE](NOTICE).

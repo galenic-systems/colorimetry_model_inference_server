@@ -4,6 +4,13 @@
 
 Web app for colorimetry model inference. The user enters RGB channel values, picks a model, and sees the predicted concentration right away, without a page reload.
 
+### Open science
+
+This project is part of Galenic's science contribution.
+
+- The GitHub repository is **public**. Never commit secrets, credentials, server addresses, private data or internal-only information. Use placeholders in docs and config.
+- The Google Colab notebooks used to train the models are also open.
+
 ### Docs (source of truth)
 
 - `docs/specs/001-mvp.md`: MVP scope, API, validation, tests, acceptance criteria.
