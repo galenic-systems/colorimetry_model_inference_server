@@ -166,7 +166,7 @@ The shadow color matches the element's role: blue for the primary button, green 
 
 ### 6.10 Footer
 
-`--b-thin` top border, `--t-small` soft text, with the model filename and the sklearn version: `fe_concentration_model.joblib · sklearn 1.9.1`.
+`--b-thin` top border, `--t-small` soft text, with the model filename and the sklearn version: `fe_concentration_model.joblib · sklearn 1.6.1`.
 
 ## 7. Interaction and motion
 

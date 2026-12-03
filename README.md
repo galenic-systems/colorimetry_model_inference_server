@@ -2,7 +2,7 @@
 
 A web app by Galenic that predicts metal concentration from colorimetric readings. Enter R, G and B values, pick a model, and see the predicted concentration immediately.
 
-> **Status:** in development. The application code is not in the repository yet. The run and deploy steps below describe the target setup from the [MVP spec](docs/specs/001-mvp.md) and will work once it is built.
+> **Status:** MVP implementation.
 
 ## Overview
 
@@ -13,7 +13,7 @@ A web app by Galenic that predicts metal concentration from colorimetric reading
 
 - **Input:** R, G, B, each from 0 to 255 with at most 2 decimal places (e.g. `180.92`).
 - **Output:** predicted concentration in ppm.
-- **Stack:** FastAPI, Jinja2, htmx, Alpine.js, scikit-learn 1.9.1.
+- **Stack:** FastAPI, Jinja2, htmx, Alpine.js, scikit-learn 1.6.1.
 
 Documentation: [MVP spec](docs/specs/001-mvp.md) · [Design system](docs/design-system.md)
 

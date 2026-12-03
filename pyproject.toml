@@ -1,0 +1,26 @@
+[project]
+name = "colorimetry-model-inference-server"
+version = "0.1.0"
+description = "Web app for colorimetry model inference"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "joblib>=1.4,<2",
+    "jinja2>=3.1,<4",
+    "numpy>=2,<3",
+    "pandas>=2.2,<4",
+    "python-multipart>=0.0.20,<1",
+    "scikit-learn==1.6.1",
+    "uvicorn[standard]>=0.34,<1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28,<1",
+    "pytest>=8.3,<10",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+

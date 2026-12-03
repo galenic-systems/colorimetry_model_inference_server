@@ -1,0 +1,24 @@
+{% if errors %}
+<div class="result-panel error-panel" role="alert">
+  <p class="error-message">ERROR: {{ errors.values() | first }}</p>
+</div>
+{% elif error %}
+<div class="result-panel error-panel" role="alert">
+  <p class="error-message">ERROR: {{ error }}</p>
+</div>
+{% elif result %}
+{% set model, value = result %}
+<div class="result-panel success-panel">
+  <div class="result-heading">
+    <span class="model-tag {% if model.key == 'fe' %}tag-fe{% elif model.key == 'pb' %}tag-pb{% endif %}">{{ model.label }}</span>
+    <span class="field-label">Predicted concentration</span>
+  </div>
+  <p class="prediction"><span class="prediction-value">{{ "%.3f"|format(value) }}</span><span class="prediction-unit">{{ model.unit or "" }}</span></p>
+  <p class="result-inputs">R {{ values.r }} · G {{ values.g }} · B {{ values.b }}</p>
+</div>
+{% else %}
+<div class="result-panel empty-panel">
+  <p>Enter R, G, B to predict</p>
+</div>
+{% endif %}
+

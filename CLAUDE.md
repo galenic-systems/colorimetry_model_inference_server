@@ -34,7 +34,7 @@ Pre-trained scikit-learn models, serialized as `.joblib` in `models/`. The user 
 | `pb` | `lead_concentration_model.joblib` | Lead (Pb), ppm       |
 
 - Both are `RandomForestRegressor`, 100 trees, features `channel_r`, `channel_g`, `channel_b`.
-- Saved with scikit-learn **1.9.1**, so pin that exact version.
+- Saved with scikit-learn **1.6.1**, so pin that exact version.
 - Pass input as a DataFrame with `feature_names_in_` as columns.
 - `joblib.load` runs pickle: load only from `models/`, never from user-supplied files.
 
