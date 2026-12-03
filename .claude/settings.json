@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rtk tree *)",
+      "Bash(rtk read *)",
+      "Bash(rtk ls *)",
+      "Bash(file *)",
+      "Bash(uv run *)",
+      "WebFetch(domain:galenic.systems)",
+      "Bash(git check-ignore *)"
+    ]
+  }
+}
