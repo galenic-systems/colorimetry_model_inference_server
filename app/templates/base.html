@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Colorimetry Inference{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', path='/img/favicon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -16,6 +17,11 @@
     <main class="page-frame">
       <header class="app-header">
         <h1>Colorimetry Inference</h1>
+        <div class="header-logos" role="group" aria-label="Research collaboration logos">
+          <img class="brand-logo" src="{{ url_for('static', path='/img/logo.png') }}" alt="Galenic Systems">
+          <img class="partner-logo" src="{{ url_for('static', path='/img/unpad-badge.svg') }}" alt="Universitas Padjadjaran">
+          <img class="partner-logo" src="{{ url_for('static', path='/img/unpad-farmasi.webp') }}" alt="Faculty of Pharmacy, Universitas Padjadjaran">
+        </div>
       </header>
       {% block content %}{% endblock %}
       <footer class="app-footer">

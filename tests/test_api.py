@@ -94,8 +94,21 @@ def test_html_page_and_prediction(client):
 
     assert page.status_code == 200
     assert "Iron (Fe)" in page.text
+    assert "/static/img/logo.png" in page.text
+    assert "/static/img/unpad-badge.svg" in page.text
+    assert "/static/img/unpad-farmasi.webp" in page.text
     assert response.status_code == 200
     assert "ppm" in response.text
+
+
+def test_image_assets_are_served(client):
+    for path in (
+        "/static/img/favicon.png",
+        "/static/img/logo.png",
+        "/static/img/unpad-badge.svg",
+        "/static/img/unpad-farmasi.webp",
+    ):
+        assert client.get(path).status_code == 200
 
 
 def test_html_prediction_shows_validation_error(client):

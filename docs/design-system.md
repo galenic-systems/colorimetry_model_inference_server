@@ -10,7 +10,7 @@ The Galenic site uses glassy cards, blur, 12px radii and soft shadows. This syst
 2. **No decoration that doesn't carry information.** No gradients, blur, glow, rounded corners or soft shadows.
 3. **Data is the hero.** Inputs and the prediction value are large and set in monospace.
 4. **Color means something.** Each accent has one job (§2.2). Don't use accents as decoration.
-5. **Fast and plain.** No animations other than state changes. No images other than the logo.
+5. **Fast and plain.** No animations other than state changes. Use only the small brand and research-partner marks.
 
 ## 2. Color
 
@@ -34,23 +34,32 @@ The Galenic site uses glassy cards, blur, 12px radii and soft shadows. This syst
 
 | Role                   | Token          | Use                                              |
 | ---------------------- | -------------- | ------------------------------------------------ |
-| Background             | `--g-deep`     | Page background. Flat, no gradient.              |
-| Surface                | `--g-deep`     | Panels have the same fill as the page; borders separate them. |
-| Text                   | `--g-white`    | All body text.                                   |
-| Text, secondary        | `--g-text-soft`| Helper text, footer.                             |
-| Border / rule          | `--g-white`    | All structural borders.                          |
-| Primary action         | `--g-blue`     | Predict button, focused input border.            |
-| Result / success       | `--g-green`    | Prediction value and result panel border.        |
-| Label / section        | `--g-teal`     | Field labels, section labels, model tag.         |
-| Link                   | `--g-sky`      | Inline links.                                    |
+| Background             | `--g-background` | Light page background (`#F4F6F8`), flat with no gradient. |
+| Surface                | `--g-white`    | Panels and controls.                              |
+| Text                   | `--g-deep`     | Main text and structural borders.                 |
+| Text, secondary        | `--g-ink-soft` | Helper text and footer.                           |
+| Primary action         | `--g-blue`     | Predict button fill; use deep text on it.          |
+| Result / success       | `--g-green`    | Result border; `--g-green-ink` for the value.      |
+| Label / section        | `--g-teal`     | Badge fill; `--g-teal-ink` for field labels.       |
+| Link                   | `--g-blue-ink` | Links on light surfaces.                           |
 | Warning                | `--g-amber`    | Reserved. No warnings in the MVP.                |
-| Error                  | `--g-red`      | Validation and inference errors.                 |
+| Error                  | `--g-red`      | Error border; `--g-red-ink` for error text.        |
 | Disabled               | `--g-gray`     | Disabled options and borders only. Never use it for text people must read (§8). |
 | Info / experimental    | `--g-purple`   | Reserved. Use it for an "experimental model" tag. |
 
+Use darker ink variants for accent-colored text on light surfaces so normal text remains readable:
+
+| Token | Hex |
+| ----- | --- |
+| `--g-ink-soft` | `#414958` |
+| `--g-blue-ink` | `#005BBD` |
+| `--g-green-ink` | `#426A12` |
+| `--g-teal-ink` | `#08717D` |
+| `--g-red-ink` | `#C70029` |
+
 ### 2.3 Rules
 
-- Text that sits on a filled accent (button, badge, inverted panel) is `--g-deep`, not white. White on `#0078FF` is only 4.1:1, while `#050510` on `#0078FF` is 5.0:1.
+- Text that sits on a filled accent (button, badge, inverted panel) is `--g-deep`, not white.
 - No alpha tints, so no `rgba(…, .15)` backgrounds. Use a solid fill or nothing.
 - At most two accent colors in one view, plus red when there is an error.
 
@@ -95,8 +104,8 @@ All numbers are set in mono with `font-variant-numeric: tabular-nums`.
 
 | Token        | Value                      | Use                               |
 | ------------ | -------------------------- | --------------------------------- |
-| `--b-thin`   | `2px solid var(--g-white)` | Inputs, inner dividers            |
-| `--b-thick`  | `4px solid var(--g-white)` | Panels, page frame                |
+| `--b-thin`   | `2px solid var(--g-deep)`  | Inputs, inner dividers            |
+| `--b-thick`  | `4px solid var(--g-deep)` | Panels, page frame                |
 | `--radius`   | `0`                        | Everywhere, with no exceptions    |
 | `--shadow`   | `6px 6px 0 0 <color>`      | Buttons and the result panel. Hard offset, no blur. |
 
@@ -107,7 +116,7 @@ The shadow color matches the element's role: blue for the primary button, green 
 ### 6.1 App header
 
 - `COLORIMETRY INFERENCE` in `--t-h1`, left-aligned.
-- Galenic logo (`/logo.png` from the site, vendored to `static/`) at 120px wide on the right.
+- Galenic, Universitas Padjadjaran, and Faculty of Pharmacy marks grouped together on the right, with compact sizing.
 - `--b-thick` bottom border.
 
 ### 6.2 Label
@@ -116,7 +125,7 @@ The shadow color matches the element's role: blue for the primary button, green 
 
 ### 6.3 Select (model)
 
-- Full width, `--g-deep` fill, white text, `--b-thin` border, 0 radius, 48px tall.
+- Full width, white fill, `--g-deep` text and border, 0 radius, 48px tall.
 - Custom chevron: a solid white triangle drawn with CSS. Hide the native arrow with `appearance: none`.
 - A disabled option shows the reason after the label: `Lead (Pb) — unavailable: not fitted`.
 
@@ -136,7 +145,7 @@ The shadow color matches the element's role: blue for the primary button, green 
 
 | Variant   | Fill        | Text       | Border                    | Shadow           |
 | --------- | ----------- | ---------- | ------------------------- | ---------------- |
-| Primary   | `--g-blue`  | `--g-deep` | `--b-thin` in `--g-deep`  | `6px 6px 0 white`|
+| Primary   | `--g-blue`  | `--g-deep` | `--b-thin` in `--g-deep`  | `6px 6px 0 --g-deep`|
 | Secondary | transparent | `--g-white`| `--b-thin` white          | none             |
 
 - Text in `--t-label` style (uppercase, `0.2em` tracking), 48px tall, `0 var(--s-3)` padding.
@@ -148,7 +157,7 @@ The shadow color matches the element's role: blue for the primary button, green 
 
 - `--b-thick` green border with a green `--shadow`.
 - Top row: the model tag (§6.8) and `PREDICTED CONCENTRATION` in `--t-label`.
-- Value in `--t-hero` green, with the unit in `--t-h2` white next to it: `1.234 ppm`.
+- Value in `--t-hero` `--g-green-ink`, with the unit in `--t-h2` `--g-deep` next to it: `1.234 ppm`.
 - Footer row in `--t-small` soft text: `R 180.92 · G 85.00 · B 200.50`.
 - **Empty state:** a gray dashed `--b-thin` border with the text `ENTER R, G, B TO PREDICT`.
 - **Loading state:** the value is replaced by a blinking block cursor `█` (steps animation, 1s). No spinner.
@@ -161,12 +170,12 @@ The shadow color matches the element's role: blue for the primary button, green 
 ### 6.9 Error
 
 - Inline, directly under the control that caused it, or in place of the result panel.
-- `--b-thin` red border and `--g-red` text prefixed with `ERROR:` in mono. Example: `ERROR: B must be 0–255 with at most 2 decimals`.
+- `--b-thin` red border and `--g-red-ink` text prefixed with `ERROR:` in mono. Example: `ERROR: B must be 0–255 with at most 2 decimals`.
 - An input that fails validation gets a red border.
 
 ### 6.10 Footer
 
-`--b-thin` top border, `--t-small` soft text, with the model filename and the sklearn version: `fe_concentration_model.joblib · sklearn 1.6.1`.
+`--b-thin` top border, `--t-small` soft text, with the model filename and sklearn version.
 
 ## 7. Interaction and motion
 
@@ -177,16 +186,17 @@ The shadow color matches the element's role: blue for the primary button, green 
 
 ## 8. Accessibility
 
-Contrast against `#050510`:
+Contrast against the light background `#F4F6F8`:
 
 | Foreground | Ratio  | Normal text | Notes                                       |
 | ---------- | ------ | ----------- | ------------------------------------------- |
-| White      | 20.3:1 | ✅          |                                             |
-| `#8BC63D`  | 9.9:1  | ✅          |                                             |
-| `#14B4C8`  | 8.1:1  | ✅          |                                             |
-| `#0078FF`  | 5.0:1  | ✅          | Fine for borders and large text.            |
-| `#FF0033`  | 5.1:1  | ✅          | Always paired with an `ERROR:` text prefix. |
-| `#6B7280`  | 4.2:1  | ❌          | Use only for disabled elements and borders. |
+| `--g-deep` (`#050510`) | 18.7:1 | ✅ | Main text and structural borders. |
+| `--g-ink-soft` (`#414958`) | 8.4:1 | ✅ | Secondary text. |
+| `--g-blue-ink` (`#005BBD`) | 6.0:1 | ✅ | Links and headings. |
+| `--g-green-ink` (`#426A12`) | 5.9:1 | ✅ | Prediction value. |
+| `--g-teal-ink` (`#08717D`) | 5.3:1 | ✅ | Field labels. |
+| `--g-red-ink` (`#C70029`) | 5.6:1 | ✅ | Always paired with an `ERROR:` prefix. |
+| `--g-gray` (`#6B7280`) | 4.5:1 | ✅ | Disabled elements and borders. |
 
 - Every input has a `<label for>`.
 - The result region has `aria-live="polite"`, so screen readers announce new predictions.
@@ -209,6 +219,13 @@ Contrast against `#050510`:
   --g-purple: #a78bfa;
   --g-gray: #6b7280;
   --g-red: #ff0033;
+  --g-background: #f4f6f8;
+  --g-surface: #ffffff;
+  --g-ink-soft: #414958;
+  --g-blue-ink: #005bbd;
+  --g-green-ink: #426a12;
+  --g-teal-ink: #08717d;
+  --g-red-ink: #c70029;
 
   /* type */
   --f-display: "Space Grotesk", sans-serif;
@@ -219,8 +236,8 @@ Contrast against `#050510`:
   --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 32px; --s-6: 48px; --s-8: 64px;
 
   /* structure */
-  --b-thin: 2px solid var(--g-white);
-  --b-thick: 4px solid var(--g-white);
+  --b-thin: 2px solid var(--g-deep);
+  --b-thick: 4px solid var(--g-deep);
   --radius: 0;
   --shadow-off: 6px;
 }
@@ -229,8 +246,8 @@ Contrast against `#050510`:
 
 body {
   margin: 0;
-  background: var(--g-deep);
-  color: var(--g-white);
+  background: var(--g-background);
+  color: var(--g-deep);
   font: 400 16px/1.5 var(--f-body);
 }
 
